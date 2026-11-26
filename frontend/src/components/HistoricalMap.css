@@ -1,0 +1,31 @@
+.battle-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+
+    color: #63372b;
+    font-family: Georgia, serif;
+    text-align: center;
+    line-height: 1.15;
+    white-space: nowrap;
+
+    text-shadow:
+        1px 1px 2px white,
+        -1px -1px 2px white;
+}
+
+.battle-marker img {
+    width: 32px;
+    height: 32px;
+}
+
+.battle-marker strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.battle-marker span {
+    font-size: 12px;
+    font-weight: 500;
+}
