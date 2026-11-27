@@ -6,11 +6,15 @@
     import { onMounted } from 'vue'
     import { ZoomService } from '../../services/internal/map-zoom.service.ts'
     import {BattleService} from '../../services/http/battleService.ts'
+    import type { BattleMarker } from '../../models/BattlesDto/BattleMarker.ts';
 
 
     const battleService = new BattleService();
     const zoomService = new ZoomService();
 
+    const emit = defineEmits<{
+        'battle-selected': [battle: BattleMarker]
+    }>()
     onMounted(async () => {
         // const swordIcon = new Leaflet.Icon({
         //     iconUrl: swordImg,
@@ -44,16 +48,19 @@
                 { icon: swordIcon }
             ).addTo(map);
 
-            const popUpContent = `
-                <div class="popup-content">
-                    <h3>${battle.name}</h3>
-                    <p>Year: ${new Date(battle.start_date).toLocaleDateString()} - ${new Date(battle.end_date).toLocaleDateString()}</p>
-                    <p>${battle.description}</p>
-                </div>
-            `;
+            // const popUpContent = `
+            //     <div class="popup-content">
+            //         <h3>${battle.name}</h3>
+            //         <p>Year: ${new Date(battle.start_date).toLocaleDateString()} - ${new Date(battle.end_date).toLocaleDateString()}</p>
+            //         <p>${battle.description}</p>
+            //     </div>
+            // `;
 
-            const popup = Leaflet.popup().setContent(popUpContent);
-            marker.bindPopup(popup);
+            // const popup = Leaflet.popup().setContent(popUpContent);
+            // marker.bindPopup(popup);
+            marker.on('click', () => {
+                emit('battle-selected', battle);
+            });
         });
         // const marker = Leaflet.marker(
         //     [43.1242, 5.9280],

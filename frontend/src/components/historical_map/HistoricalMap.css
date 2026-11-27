@@ -46,3 +46,8 @@
 .zoom-level-3 .battle-marker span {
     display: block;
 }
+
+#map {
+    position: relative;
+    z-index: 0;
+}

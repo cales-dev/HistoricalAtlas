@@ -1,0 +1,268 @@
+.battle-details {
+    --paper: #ede6d5;
+    --paper-dark: #e3d9c1;
+    --ink: #433225;
+    --muted: #827056;
+    --border: #c6b99e;
+    --victory: #426044;
+    --defeat: #963f32;
+
+    border-radius: 12px !important;
+    border: 1px solid var(--border);
+
+    position: fixed;
+    top: 5dvh;
+    left: 16px;
+    z-index: 1100;
+
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 90dvh;
+
+    border-radius: 12px;
+    border: 1px solid var(--border);
+
+    box-sizing: border-box;
+    padding: 22px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+    color-scheme: light;
+
+    overflow: hidden;
+    padding: 10px;
+
+    border-right: 1px solid var(--border);
+    box-shadow: 5px 0 24px rgba(0, 0, 0, 0.18);
+
+    scrollbar-width: thin;
+    scrollbar-color: #b5a58a var(--paper);
+
+    animation: battle-panel-enter 180ms ease-out;
+}
+
+.battle-details-content {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 12px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b5a58a transparent;
+}
+/* Header */
+
+.battle-details .battle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+}
+
+.battle-details .close-button {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    color: var(--ink);
+    font-size: 24px;
+    cursor: pointer;
+
+    transition: background 150ms ease;
+}
+
+.battle-details .close-button:hover {
+    background: var(--paper-dark);
+    border-color: var(--border);
+}
+
+/* Battle image */
+
+.battle-details .battle-image {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* Title and date */
+
+.battle-details h1 {
+    color: var(--ink);
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    text-align: left;
+
+    margin: 18px 0 8px;
+}
+
+.battle-details .battle-date {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Sections */
+
+.battle-details section {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 20px;
+}
+
+.battle-details h2 {
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    text-align: left;
+
+    margin: 0 0 14px;
+}
+
+.battle-details p {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+    margin: 0;
+}
+
+/* Factions */
+
+.battle-details .factions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.battle-details .faction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+
+    padding: 16px 8px;
+
+    background: var(--paper-dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.battle-details .faction strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.battle-details .faction-flag {
+    width: 85px;
+    height: 55px;
+    object-fit: contain;
+
+    filter: drop-shadow(0 2px 2px #00000025);
+}
+
+/* Battle outcomes */
+
+.battle-details .outcome {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.battle-details .outcome[data-outcome="Victory"] {
+    color: var(--victory);
+}
+
+.battle-details .outcome[data-outcome="Defeat"] {
+    color: var(--defeat);
+}
+
+.battle-details .outcome[data-outcome="Pyrrhic Victory"] {
+    color: #956b28;
+}
+
+/* Casualties */
+
+.battle-details .casualty-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 0;
+    font-size: 14px;
+}
+
+.battle-details .casualty-row + .casualty-row {
+    border-top: 1px solid #c6b99e55;
+}
+
+.battle-details .casualty-row strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Footer */
+
+.battle-details .battle-coordinates {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 20px;
+
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Panel animation */
+
+@keyframes battle-panel-enter {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .battle-details {
+        animation: none;
+    }
+}
