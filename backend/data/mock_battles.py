@@ -7,7 +7,7 @@ battles_list: list[BattleMarker] = [
         description="An early military success of Napoleon Bonaparte, leading to his promotion to brigadier general.",
         longitude=5.928,
         latitude=43.125,
-        start_date="1793-08-29",
+        start_date="1793-09-18",
         end_date="1793-12-19",
         factions=[
             Faction(id=1, name="French", outcome=BattleOutcome.VICTORY),

@@ -4,11 +4,12 @@
     import 'leaflet/dist/leaflet.css';
     import './HistoricalMap.css';
     import { onMounted } from 'vue'
-
+    import { ZoomService } from '../../services/internal/map-zoom.service.ts'
     import {BattleService} from '../../services/http/battleService.ts'
 
 
     const battleService = new BattleService();
+    const zoomService = new ZoomService();
 
     onMounted(async () => {
         // const swordIcon = new Leaflet.Icon({
@@ -24,6 +25,11 @@
             attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(map);
         
+        zoomService.updateZoomLevel(map, map.getZoom());
+
+        map.on('zoomend', () => {
+            zoomService.updateZoomLevel(map, map.getZoom());
+        });
         const battles = await battleService.getBattles();
 
         battles.forEach((battle) => {

@@ -29,3 +29,20 @@
     font-size: 12px;
     font-weight: 500;
 }
+
+/* Level 1 - Icon only */
+.zoom-level-1 .battle-marker strong,
+.zoom-level-1 .battle-marker span {
+    display: none;
+}
+
+/* Level 2 - Icon and battle name */
+.zoom-level-2 .battle-marker span {
+    display: none;
+}
+
+/* Level 3 - Full details */
+.zoom-level-3 .battle-marker strong,
+.zoom-level-3 .battle-marker span {
+    display: block;
+}
